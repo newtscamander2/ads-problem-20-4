@@ -77,6 +77,8 @@ Afterwards, we iterate over the sorted array of nodes using the byLabel array we
 
 In the dfs-visit algorithm we start by marking the node u black and set the minValue to the provided label. We then iterate over u.parents using a variable v. We thereby check if any of the parents are white, and if that is the case, we call dfs-visit on the parent. Since it is checked that we only go to white nodes, we don't go over the same node multiple times.
 
+The sorting of the nodes gives the effect that the smaller labels spreads out into the larger label nodes. This is because we run with the smallest elements of the sorted element, and visit its parents. These parents are then set to get these MinValues and we are sure that they have gotten their smallest possible value.
+
 \begin{pseudo}
 	function Dfs(G)
 	Vertices = {}
@@ -98,11 +100,11 @@ In the dfs-visit algorithm we start by marking the node u black and set the minV
 \begin{pseudo}
 	function Dfs-Visit(u, label)
 	u.Color = black
-	u.MinValue = label
+	u.MinValue = min(u.MinValue, label)
 
 	for v in u.Parents do
 	if v.Color == white then
-	Dfs-Visit(v, label)
+	Dfs-Visit(v, u.MinValue)
 	end
 	end
 	end
